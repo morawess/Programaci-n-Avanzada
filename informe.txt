@@ -1,0 +1,69 @@
+Patrón de creación: Prototype
+El patrón Prototype (Prototipo) es un patrón de diseño creacional. Su objetivo principal es permitir la creación de nuevos objetos a partir de la clonación de una instancia ya existente (el prototipo), en lugar de crear nuevos objetos desde cero. Delega el proceso de clonación a los propios objetos que están siendo clonados, proporcionando una interfaz común para todas las clases que soportan este comportamiento.
+
+¿Cómo funciona?
+El patrón declara una interfaz común para todos los objetos que soportan la clonación. Esta interfaz nos permite clonar un objeto sin acoplar el código a la clase de ese objeto. Normalmente, dicha interfaz contiene un único método ‘clonar'.
+
+La implementación del método clonar es muy parecida en todas las clases. El método crea un objeto a partir de la clase actual y lleva todos los valores de campo del viejo objeto, al nuevo. 
+Un objeto que soporta la clonación se denomina prototipo. Cuando tus objetos tienen decenas de campos y miles de configuraciones posibles, la clonación puede servir como alternativa a la creación de subclases.
+
+Las clases que queremos copiar implementan esta interfaz y definen cómo clonarse a sí mismas. El código que necesita el objeto no llama a un constructor directamente, sino que toma un objeto original y llama a su método clonar().
+
+Aplicabilidad
+
+Cuando inicializar un objeto consume muchos recursos (tiempo de CPU, consultas lentas a bases de datos, carga de archivos pesados o conexiones de red) y se necesitan múltiples instancias similares.
+
+Cuando los objetos requieren una configuración paso a paso muy compleja. Es más fácil clonar un objeto ya configurado que repetir todo el proceso.
+
+Cuando se quiere desacoplar, que tu código sea independiente de las clases concretas de los objetos que necesita crear. El cliente solo interactúa con la interfaz del prototipo.
+
+Ventajas y desventajas
+
+Clonar un objeto en memoria es casi siempre más rápido que crear uno nuevo desde cero y volver a inicializar todo su estado, por lo tanto, al utilizar prototype se mejora el rendimiento. Además, es una alternativa a la herencia y evita la creación de cientos de subclases simplemente usando una sola clase (la clase del prototipo) con diferentes estados iniciales guardados como prototipos.
+
+Complejidad en la Clonación (Deep vs. Shallow Copy): Es el mayor desafío de este patrón. Si un objeto tiene referencias a otros objetos (como listas o instancias de otras clases), hacer una copia superficial (Shallow Copy) hará que tanto el original como el clon apunten al mismo objeto interno. A menudo es obligatorio implementar una copia profunda (Deep Copy), lo cual requiere clonar también todos los objetos anidados.
+
+Referencias Circulares: Clonar objetos que se referencian mutuamente (el Objeto A apunta al Objeto B, y el Objeto B apunta al Objeto A) puede ser un dolor de cabeza y requiere una lógica cuidadosa para evitar bucles infinitos.
+
+
+Patrón estructural: Facade
+
+Facade es un patrón de diseño estructural que proporciona una interfaz simplificada a una biblioteca, un framework o cualquier otro grupo complejo de clases en un subsistema. actúa como un "punto de entrada" único que sabe a qué componentes del sistema interno llamar según lo que el usuario necesite. Tener una fachada resulta útil cuando se debe integrar una aplicación a una biblioteca sofisticada con decenas de funciones, de la cual sólo necesitas una pequeña parte.
+
+Es como cuando se llama a una tienda para hacer un pedido por teléfono, un operador es tu fachada a todos los servicios y departamentos de la tienda. El operador proporciona una sencilla interfaz de voz al sistema de pedidos, pasarelas de pago y varios servicios de entrega.
+
+¿Cómo funciona?
+
+
+Primero se identifica el subsistema complejo. Se agrupan las clases que tienen una lógica difícil de seguir o muchas dependencias entre sí. Luego, se crea la clase Facade en donde se diseña una clase que contenga instancias de las clases del subsistema, donde se exponen métodos simplificados (ej. iniciarSistema()) que ejecutan internamente múltiples llamadas a las clases del subsistema en el orden correcto. Esto hace que el programador que usa tu código ahora solo interactúe con la Fachada, ignorando por completo el resto de las piezas, desacoplando al cliente.
+
+Aplicabilidad
+
+Se recomienda utilizar el patrón Facade cuando se necesita ofrecer un punto de entrada simplificado a un subsistema cuya complejidad y código de configuración han crecido demasiado para el cliente. Además, es fundamental para estructurar sistemas en capas, ya que permite definir interfaces claras en cada nivel y reducir el acoplamiento, obligando a que la comunicación entre distintos componentes se realice exclusivamente a través de las facades.
+
+Ventajas y desventajas
+
+El patrón Facade simplifica el sistema, ya que aísla a los clientes de los componentes complejos de este. Otra ventaja del patrón es que tiene bajo acoplamiento, si el subsistema interno cambia o se actualiza, el código del cliente no necesita ser modificado; solo se ajusta la Fachada. Y además el código principal se vuelve mucho más limpio y fácil de mantener, es mucho más legible y ordenado. 
+
+Una desventaja de Facade es que hay un riesgo de “clase dios” o que se convierta en un “objeto todopoderoso”, que se vuelve demasiado compleja si intenta manejar absolutamente todas las funciones del sistema, acoplado a todas las clases de una aplicación.
+
+Patrón de comportamiento: Memento
+
+El Memento es un patrón de diseño de comportamiento cuyo propósito es capturar y almacenar el estado interno de un objeto en un momento dado, permitiendo que el objeto sea restaurado a ese estado exacto más adelante. Su esencia está en que lo hace sin romper la encapsulación; es decir, el exterior puede guardar "fotos" del objeto sin necesidad de saber qué hay dentro de ellas ni cómo están estructuradas.
+
+¿Cómo funciona?
+
+Se divide la responsabilidad en tres roles: Originator, Memento, Caretaker. El originador es el objeto que tiene el estado que queremos guardar, por ejemplo, un documento. Él mismo crea el Memento y cuando algo se lo devuelve lo usa para restaurarse. El Memento o recuerdo es un objeto inmutable que actúa como una black box que sólo guarda datos. Nadie más que el originador puede leer su contenido. El Cuidador o Caretaker es quien custodia los mementos, como un historial o una pila de deshacer. Él no sabe qué hay dentro del Memento, solo sabe cuándo pedir uno y cuándo devolverlo.
+
+El flujo de trabajo de los tres roles empezó cuando el cuidador le pide un memento al originador. Este, coloca sus datos privados en un memento y se lo entrega. El cuidador lo guarda en una lista. En caso de que el usuario elige deshacer, el cuidador le devuelve el memento al originador y este se actualiza a sí mismo. 
+
+Aplicabilidad
+
+Este patrón es clásico para la función “Deshacer”, producir instantáneas del estado del objeto para poder restaurar un estado previo del objeto, la cual es utilizada en muchos sistemas como editores de texto, editores de imágenes, videojuegos, entre otros. También es indispensable a la hora de gestionar transacciones cuando se realiza una operación compleja y, si algo falla, se hace un "rollback" al estado inicial para no dejar datos corruptos, y en ‘checkpoints’ o puntos de control para guardar su progreso en videojuegos.
+
+Ventajas y Desventajas
+
+Con el patrón Memento no se exponen los campos privados del objeto, ya que sólo lo conoce el originador, por lo tanto es totalmente privado. Esto permite mantener el encapsulamiento y evitar que otros objetos modifiquen el estado internamente de forma indebida.
+
+
+Una desventaja de Memento es que puede consumir mucha RAM si es que el estado es muy pesado o se guardan muchos Mementos. Además, puede volverse difícil de gestionar si hay muchos estados guardados, complicando el mantenimiento del sistema.
