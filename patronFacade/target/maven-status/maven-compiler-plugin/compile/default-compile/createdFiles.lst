@@ -1,0 +1,5 @@
+com\mycompany\patronfacade\PagoService.class
+com\mycompany\patronfacade\PatronFacade.class
+com\mycompany\patronfacade\PedidoFacade.class
+com\mycompany\patronfacade\Almacen.class
+com\mycompany\patronfacade\EnvioService.class
